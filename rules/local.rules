@@ -1,0 +1,14 @@
+# Tripline reads the part of the Snort 2 rule language listed in the README.
+var HOME_NET 10.20.0.0/16
+var EXTERNAL_NET !$HOME_NET
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"Request tried to leave the web folder"; flow:to_server,established; content:"GET "; depth:4; content:"../"; pcre:"/(\.\.\/){3,}/"; classtype:web-attack; sid:1000101; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"Database injection pattern in a request"; flow:to_server,established; content:"union"; nocase; content:"select"; nocase; distance:0; within:40; pcre:"/union(\+|%20|\s|%09)+(all(\+|%20|\s)+)?select(\+|%20|\s|%09)/i"; classtype:web-attack; sid:1000102; rev:2;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"Shell command in a request header"; flow:to_server,established; content:"() {"; content:"/bin/"; distance:0; classtype:web-attack; sid:1000103; rev:1;)
+alert tcp $HOME_NET 80 -> $EXTERNAL_NET any (msg:"Web server returned an account file"; flow:to_client,established; content:"root:x:0:0:"; classtype:data-leak; sid:1000104; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"Many SSH connections from one address"; flags:S; detection_filter:track by_src, count 15, seconds 60; classtype:password-guessing; sid:1000105; rev:1;)
+alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:"Windows program sent out over plain HTTP"; flow:to_server,established; content:"MZ"; content:"This program cannot be run in DOS mode"; distance:0; classtype:data-leak; sid:1000106; rev:1;)
+alert tcp $EXTERNAL_NET 80 -> $HOME_NET any (msg:"Windows program downloaded over plain HTTP"; flow:to_client,established; content:"|0D 0A 0D 0A|MZ"; content:"This program cannot be run in DOS mode"; distance:0; classtype:suspicious-download; sid:1000107; rev:1;)
+alert udp $HOME_NET any -> any 53 (msg:"Lookup of a name on the training block list"; content:"|06|c2-lab|07|example|00|"; nocase; classtype:command-and-control; sid:1000108; rev:1;)
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"Oversized ping"; dsize:>800; classtype:unusual-traffic; sid:1000109; rev:1;)
+alert tcp any any -> $HOME_NET 21 (msg:"FTP login as root"; flow:to_server,established; content:"USER root"; nocase; depth:9; classtype:policy; sid:1000110; rev:1;)

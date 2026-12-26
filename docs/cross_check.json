@@ -1,0 +1,126 @@
+{
+ "office": {
+  "packets": {
+   "tripline": 4853,
+   "reference": 4853,
+   "agree": true
+  },
+  "tcp packets": {
+   "tripline": 4256,
+   "reference": 4256,
+   "agree": true
+  },
+  "udp packets": {
+   "tripline": 526,
+   "reference": 526,
+   "agree": true
+  },
+  "arp packets": {
+   "tripline": 64,
+   "reference": 64,
+   "agree": true
+  },
+  "icmp packets": {
+   "tripline": 7,
+   "reference": 7,
+   "agree": true
+  },
+  "tcp conversations": {
+   "tripline": 442,
+   "reference": 442,
+   "agree": true
+  },
+  "name lookups": {
+   "tripline": 263,
+   "reference": 263,
+   "agree": true
+  },
+  "same names looked up": {
+   "tripline": 263,
+   "reference": 263,
+   "agree": true
+  },
+  "identical rebuilt streams": {
+   "tripline": 126,
+   "reference": 126,
+   "agree": true
+  },
+  "same rules fired as Suricata": {
+   "tripline": [
+    1000101,
+    1000102,
+    1000103,
+    1000104,
+    1000105,
+    1000107,
+    1000108,
+    1000109,
+    1000110
+   ],
+   "reference": [
+    1000101,
+    1000102,
+    1000103,
+    1000104,
+    1000105,
+    1000107,
+    1000108,
+    1000109,
+    1000110
+   ],
+   "agree": true
+  }
+ },
+ "quiet": {
+  "packets": {
+   "tripline": 3989,
+   "reference": 3989,
+   "agree": true
+  },
+  "tcp packets": {
+   "tripline": 3559,
+   "reference": 3559,
+   "agree": true
+  },
+  "udp packets": {
+   "tripline": 384,
+   "reference": 384,
+   "agree": true
+  },
+  "arp packets": {
+   "tripline": 40,
+   "reference": 40,
+   "agree": true
+  },
+  "icmp packets": {
+   "tripline": 6,
+   "reference": 6,
+   "agree": true
+  },
+  "tcp conversations": {
+   "tripline": 323,
+   "reference": 323,
+   "agree": true
+  },
+  "name lookups": {
+   "tripline": 192,
+   "reference": 192,
+   "agree": true
+  },
+  "same names looked up": {
+   "tripline": 192,
+   "reference": 192,
+   "agree": true
+  },
+  "identical rebuilt streams": {
+   "tripline": 90,
+   "reference": 90,
+   "agree": true
+  },
+  "same rules fired as Suricata": {
+   "tripline": [],
+   "reference": [],
+   "agree": true
+  }
+ }
+}
